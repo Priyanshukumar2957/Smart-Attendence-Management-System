@@ -1,0 +1,54 @@
+CREATE TABLE IF NOT EXISTS students (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id VARCHAR(40) NOT NULL UNIQUE,
+  full_name VARCHAR(120) NOT NULL,
+  email VARCHAR(160) NOT NULL UNIQUE,
+  phone VARCHAR(30) NOT NULL,
+  department VARCHAR(100) NOT NULL,
+  semester VARCHAR(30) NOT NULL,
+  gender VARCHAR(20) NOT NULL,
+  profile_image VARCHAR(255) NOT NULL DEFAULT '',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  role ENUM('ADMIN', 'STUDENT') NOT NULL,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(160) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  student_id VARCHAR(40) NULL UNIQUE,
+  department VARCHAR(100) NOT NULL DEFAULT '',
+  phone VARCHAR(30) NOT NULL DEFAULT '',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_user_student
+    FOREIGN KEY (student_id) REFERENCES students(student_id)
+    ON UPDATE CASCADE ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS subjects (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  subject_id VARCHAR(40) NOT NULL UNIQUE,
+  subject_code VARCHAR(40) NOT NULL UNIQUE,
+  subject_name VARCHAR(150) NOT NULL,
+  department VARCHAR(100) NOT NULL,
+  semester VARCHAR(30) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS attendance (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  student_id VARCHAR(40) NOT NULL,
+  subject_id VARCHAR(40) NOT NULL,
+  attendance_date DATE NOT NULL,
+  status ENUM('Present', 'Absent') NOT NULL,
+  marked_by VARCHAR(120) NOT NULL,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uq_attendance_entry (student_id, subject_id, attendance_date),
+  CONSTRAINT fk_att_student
+    FOREIGN KEY (student_id) REFERENCES students(student_id)
+    ON UPDATE CASCADE ON DELETE CASCADE,
+  CONSTRAINT fk_att_subject
+    FOREIGN KEY (subject_id) REFERENCES subjects(subject_id)
+    ON UPDATE CASCADE ON DELETE CASCADE
+);

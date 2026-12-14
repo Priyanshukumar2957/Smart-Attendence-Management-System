@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Attendance Management System</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="landing-nav">
+    <div class="container landing-nav-inner">
+      <a href="#home" class="brand-logo">
+        <img src="assets/icons/logo.svg" alt="Smart Attendance Logo" />
+        <span>EduTrack</span>
+        <span class="brand-tag">Smart Attendance</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme"></button>
+        <a href="pages/student-login.html" class="btn btn-outline btn-sm">Student Login</a>
+        <a href="pages/admin-login.html" class="btn btn-navy btn-sm">Admin Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <main>
+    <section id="home" class="hero-section">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-pill">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            Digital Campus Attendance Platform
+          </div>
+          <h1 class="hero-title">Smart Attendance <span>Management System</span></h1>
+          <p class="hero-desc">
+            Replace manual paper attendance registers with a fast, accurate, and role-based web portal.
+            Teachers manage students, subjects, daily attendance, and analytics reports, while students track
+            subject-wise percentages, calendars, and eligibility alerts in real time.
+          </p>
+
+          <div class="hero-cta">
+            <a href="pages/admin-login.html" class="btn btn-navy btn-lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Admin / Teacher Login
+            </a>
+            <a href="pages/student-login.html" class="btn btn-primary btn-lg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Student Login
+            </a>
+          </div>
+
+          <div class="hero-highlights">
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Duplicate-Safe Attendance
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              75% Eligibility Alerts
+            </span>
+            <span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Instant Printable Reports
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-preview" aria-hidden="true">
+          <div class="preview-header">
+            <div class="preview-dots"><span></span><span></span><span></span></div>
+            <span class="badge badge-info">Live Portal Preview</span>
+          </div>
+          <div class="preview-kpis">
+            <div class="preview-kpi">
+              <div class="preview-kpi-label">Registered Students</div>
+              <div class="preview-kpi-val" id="previewStudentCount">8</div>
+            </div>
+            <div class="preview-kpi">
+              <div class="preview-kpi-label">Active Subjects</div>
+              <div class="preview-kpi-val" id="previewSubjectCount">6</div>
+            </div>
+            <div class="preview-kpi">
+              <div class="preview-kpi-label">Overall Attendance</div>
+              <div class="preview-kpi-val text-success" id="previewOverallPct">84%</div>
+            </div>
+            <div class="preview-kpi">
+              <div class="preview-kpi-label">Threshold Policy</div>
+              <div class="preview-kpi-val">75% Min</div>
+            </div>
+          </div>
+          <div class="preview-list">
+            <div class="preview-row">
+              <div>
+                <div class="font-semibold">CS301 • Data Structures</div>
+                <div class="text-muted" style="font-size:0.75rem;">Computer Science • Sem 3</div>
+              </div>
+              <span class="badge badge-success">Recorded</span>
+            </div>
+            <div class="preview-row">
+              <div>
+                <div class="font-semibold">CS302 • Database Systems</div>
+                <div class="text-muted" style="font-size:0.75rem;">Computer Science • Sem 3</div>
+              </div>
+              <span class="badge badge-info">Ready to Mark</span>
+            </div>
+            <div class="preview-row">
+              <div>
+                <div class="font-semibold">Low Attendance Monitor</div>
+                <div class="text-muted" style="font-size:0.75rem;">Auto-flags students below 75%</div>
+              </div>
+              <span class="badge badge-warning">Active</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="landing-section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">Core Capabilities</div>
+          <h2 class="section-title">Designed for Teachers, Administrators &amp; Students</h2>
+          <p class="section-subtitle">
+            Every workflow is structured around real college academic needs — from semester-wise subject mapping to interactive student attendance calendars.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Student &amp; Subject CRUD</h3>
+            <p>Add, edit, search, filter, and manage student profiles and department-semester subjects with built-in duplicate ID and email validation.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            </div>
+            <h3>One-Click Daily Attendance</h3>
+            <p>Filter students by department and semester, mark Present or Absent with Mark All Present &amp; Reset controls, and prevent duplicate records per date and subject.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+            <h3>Analytics &amp; Printable Reports</h3>
+            <p>Generate daily and monthly summaries, inspect SVG attendance charts, identify students below 75%, and print clean academic reports directly from the browser.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <h3>Student Attendance Calendar</h3>
+            <p>Students get a dedicated monthly calendar view color-coded in green (Present), red (Absent), and grey (No Class) with month-by-month navigation.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <h3>Automatic 75% Warnings</h3>
+            <p>Subject-wise and overall percentages update automatically whenever teachers record or edit attendance, displaying clear warning alerts below 75%.</p>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <h3>Synchronized Dual Portals</h3>
+            <p>Role-separated Admin and Student portals stay synchronized via browser LocalStorage, with dark/light mode support and responsive mobile layouts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="landing-section alt-bg">
+      <div class="container about-grid">
+        <div>
+          <div class="section-eyebrow">About The System</div>
+          <h2 class="section-title">Streamlined College Attendance, Zero Manual Paperwork</h2>
+          <p class="section-subtitle" style="margin-bottom: 1rem;">
+            Built as a complete frontend SaaS education application using pure HTML5, CSS3, Vanilla ES6+ JavaScript, and Browser LocalStorage.
+            All attendance updates made by administrators immediately reflect on student dashboards, subject breakdowns, and monthly calendars.
+          </p>
+          <p class="text-secondary" style="font-size:0.9rem;">
+            <strong>Note on Demo Environment:</strong> This application uses client-side LocalStorage for data persistence and role demonstration (not production server-side authentication).
+          </p>
+        </div>
+
+        <div class="about-card">
+          <h3 class="font-bold mb-2">Portal Access</h3>
+          <p class="text-muted" style="font-size:0.85rem;">Sign in to your role-specific portal to continue:</p>
+
+          <div class="demo-box">
+            <h4>Admin / Teacher Portal</h4>
+            <p class="text-secondary">Manage students, subjects, daily attendance, and academic reports.</p>
+            <a href="pages/admin-login.html" class="btn btn-navy btn-sm mt-2">Open Admin Login</a>
+          </div>
+
+          <div class="demo-box">
+            <h4>Student Portal</h4>
+            <p class="text-secondary">View your personal attendance summary, subject breakdowns, and calendar.</p>
+            <a href="pages/student-login.html" class="btn btn-primary btn-sm mt-2">Open Student Login</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="landing-footer">
+    <div class="container footer-inner">
+      <div class="brand-logo" style="color:#ffffff;">
+        <img src="assets/icons/logo.svg" alt="EduTrack Logo" />
+        <span>EduTrack &mdash; Smart Attendance Management System</span>
+      </div>
+      <div class="footer-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="pages/admin-login.html">Admin Portal</a>
+        <a href="pages/student-login.html">Student Portal</a>
+      </div>
+      <p style="font-size:0.82rem; color:#94a3b8;">&copy; <span id="footerYear"></span> EduTrack Smart Attendance Management System. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/utils.js"></script>
+  <script>
+    (async function () {
+      window.Utils.initTheme();
+      document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+      try {
+        const stats = await window.ApiClient.get('/api/reports/public-stats');
+        document.getElementById('previewStudentCount').textContent = stats.totalStudents;
+        document.getElementById('previewSubjectCount').textContent = stats.totalSubjects;
+        document.getElementById('previewOverallPct').textContent = `${stats.overallPct}%`;
+      } catch {
+        // Fallback preview values if server/DB is not yet initialized
+      }
+    })();
+  </script>
+</body>
+</html>

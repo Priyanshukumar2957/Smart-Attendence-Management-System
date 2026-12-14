@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard | Smart Attendance Management System</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/logo.svg" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div id="studentDashboardPage" class="app-shell">
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <a href="student-dashboard.html" class="sidebar-brand-link">
+          <img src="../assets/icons/logo.svg" alt="EduTrack Logo" />
+          <span>EduTrack</span>
+        </a>
+        <span class="sidebar-role-badge">Student</span>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Student Navigation">
+        <div class="nav-section-label">Student Portal</div>
+        <a href="student-dashboard.html" class="sidebar-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+          Dashboard
+        </a>
+        <a href="my-attendance.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          My Attendance
+        </a>
+        <a href="subject-attendance.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          Subject-wise Attendance
+        </a>
+
+        <div class="nav-section-label">Account</div>
+        <a href="profile.html" class="sidebar-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          My Profile
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="sidebar-logout" data-logout-btn>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Logout
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobileMenuBtn" class="mobile-menu-btn" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <h1 class="page-heading">Student Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <span class="datetime-pill" id="topbarClock"></span>
+          <button type="button" class="btn-icon" data-theme-toggle aria-label="Toggle theme"></button>
+          <a href="profile.html" class="user-chip">
+            <div id="topbarUserAvatar" class="avatar">ST</div>
+            <div class="user-chip-info">
+              <span id="topbarUserName" class="user-chip-name">Student</span>
+              <span id="topbarUserRole" class="user-chip-role">Student</span>
+            </div>
+          </a>
+        </div>
+      </header>
+
+      <main class="page-content">
+        <div class="page-banner">
+          <div>
+            <h2 id="studentWelcomeTitle">Welcome</h2>
+            <p id="studentSubInfo">-</p>
+          </div>
+          <a href="my-attendance.html" class="btn btn-outline">View Full History</a>
+        </div>
+
+        <!-- Automatic Low Attendance Warning / Good Standing Banner -->
+        <div id="attendanceStatusBanner" class="alert-banner info"></div>
+
+        <!-- 4 Statistics Cards -->
+        <section class="stats-grid">
+          <article class="stat-card">
+            <div>
+              <div class="stat-label">Total Classes</div>
+              <div class="stat-value" id="stuStatTotal">0</div>
+              <div class="stat-meta">Recorded sessions</div>
+            </div>
+            <div class="stat-icon navy">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <div class="stat-label">Present Classes</div>
+              <div class="stat-value text-success" id="stuStatPresent">0</div>
+              <div class="stat-meta">Classes attended</div>
+            </div>
+            <div class="stat-icon green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <div class="stat-label">Absent Classes</div>
+              <div class="stat-value text-danger" id="stuStatAbsent">0</div>
+              <div class="stat-meta">Classes missed</div>
+            </div>
+            <div class="stat-icon red">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+            </div>
+          </article>
+
+          <article class="stat-card">
+            <div>
+              <div class="stat-label">Attendance Percentage</div>
+              <div class="stat-value" id="stuStatPct">0%</div>
+              <div class="stat-meta">Minimum target: 75%</div>
+            </div>
+            <div class="stat-icon blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            </div>
+          </article>
+        </section>
+
+        <!-- Overall Progress Bar -->
+        <section class="card mb-4">
+          <div class="card-body">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;flex-wrap:wrap;gap:0.5rem;">
+              <h3 class="card-title">Overall Attendance Progress</h3>
+              <span id="overallProgressText" class="text-secondary font-semibold" style="font-size:0.86rem;">0%</span>
+            </div>
+            <div class="progress-track" style="height:12px;">
+              <div id="overallProgressFill" class="progress-fill good" style="width:0%;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Subject Summary + Attendance Calendar -->
+        <section class="dashboard-grid equal">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Subject-wise Summary</h3>
+                <p class="card-subtitle">Your percentage across enrolled subjects</p>
+              </div>
+              <a href="subject-attendance.html" class="btn btn-outline btn-sm">Details</a>
+            </div>
+            <div class="card-body" id="stuSubjectSummaryList"></div>
+          </div>
+
+          <div class="card" id="attendanceCalendarCard">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Attendance Calendar</h3>
+                <p class="card-subtitle">Click a day to inspect subject records</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <div class="calendar-header">
+                <button type="button" id="prevMonthBtn" class="btn btn-outline btn-sm">&larr; Prev</button>
+                <span id="calendarMonthTitle" class="font-bold">Month Year</span>
+                <button type="button" id="nextMonthBtn" class="btn btn-outline btn-sm">Next &rarr;</button>
+              </div>
+              <div id="calendarGrid" class="calendar-grid"></div>
+              <div class="calendar-legend">
+                <span class="legend-item"><span class="legend-dot present"></span> Present</span>
+                <span class="legend-item"><span class="legend-dot absent"></span> Absent</span>
+                <span class="legend-item"><span class="legend-dot none"></span> No Record</span>
+              </div>
+              <div id="calendarDayDetail" class="mt-3" style="font-size:0.84rem;min-height:24px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Recent Attendance Records -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h3 class="card-title">Recent Attendance Records</h3>
+              <p class="card-subtitle">Latest classroom sessions recorded for your account (read-only)</p>
+            </div>
+            <a href="my-attendance.html" class="btn btn-outline btn-sm">See All</a>
+          </div>
+          <div class="card-body">
+            <div id="stuRecentRecordsList" class="activity-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/student-dashboard.js"></script>
+</body>
+</html>
